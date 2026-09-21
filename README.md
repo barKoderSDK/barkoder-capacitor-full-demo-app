@@ -1,69 +1,86 @@
-# barkoder_app_capacitor
+# barKoder Capacitor Barcode Scanner SDK
 
-Capacitor + React implementation of the existing `BarkoderApp` React Native demo, keeping the same general screen structure and scanner modes:
+Add native, enterprise-grade barcode scanning to **Capacitor applications for Android and iOS** with the official barKoder Capacitor plugin. The plugin bridges Capacitor web apps (React, Vue, Angular, Ionic or plain JavaScript) to the barKoder native scanning engine so developers can build fast barcode capture directly into logistics, retail, manufacturing, automotive, identity and inventory workflows.
 
-- Home
-- Scanner
-- Barcode Details
-- Recent Scans
-- About
+barKoder supports common 1D and 2D symbologies together with advanced modes for difficult real-world barcodes, multi-code capture and specialized data capture.
 
-## Implemented Barkoder Features
+## Quick links
 
-- License key registration (`registerWithLicenseKey`)
-- Native scanner view initialization (`initialize`)
-- Live scanning (`startScanning`, `stopScanning`)
-- Gallery scan (`scanImage`)
-- Barcode type enable/disable + mode-specific presets
-- VIN / DPM / DotCode / AR / Deblur mode presets
-- OCR VIN demo screen with one-tap start button (enables OCR + VIN restrictions)
-- Runtime scanner settings (ROI, speed, resolution, continuous scanning, etc.)
-- Result events via `barkoderResultEvent`
-- History persistence + per-mode settings persistence
+- **Capacitor Barcode Scanner SDK:** [https://barkoder.com/barcode-scanner-sdk/frameworks/capacitor](https://barkoder.com/barcode-scanner-sdk/frameworks/capacitor)
+- **npm package:** [https://www.npmjs.com/package/barkoder-capacitor](https://www.npmjs.com/package/barkoder-capacitor)
+- **Installation guide:** [https://barkoder.com/docs/v1/capacitor/capacitor-installation](https://barkoder.com/docs/v1/capacitor/capacitor-installation)
+- **Examples:** [https://barkoder.com/docs/v1/capacitor/capacitor-examples](https://barkoder.com/docs/v1/capacitor/capacitor-examples)
+- **API reference:** [https://barkoder.com/docs/v1/capacitor/capacitor-sdk-api-reference](https://barkoder.com/docs/v1/capacitor/capacitor-sdk-api-reference)
+- **Full demo app:** [https://github.com/barKoderSDK/barkoder-capacitor-full-demo-app](https://github.com/barKoderSDK/barkoder-capacitor-full-demo-app)
+- **Free trial:** [https://barkoder.com/trial](https://barkoder.com/trial)
 
-## Prerequisites
+## Key capabilities
 
-- Node.js 20+
-- Android Studio / Xcode for native builds
+barKoder is designed for production barcode capture workflows where speed and decode reliability matter. Depending on the license and configuration, the SDK supports capabilities such as:
 
-## Setup
+- 30+ 1D and 2D barcode symbologies, including QR Code, Data Matrix, PDF417, Code 128, Code 39, EAN/UPC, Aztec, DotCode and GS1 formats
+- [Direct Part Marking (DPM) scanning](https://barkoder.com/barcode-scanner-sdk/dpm) for difficult Data Matrix codes on metal, plastic and other industrial surfaces
+- [Batch MultiScan](https://barkoder.com/barcode-scanner-sdk/batch-multiscan) for decoding multiple barcodes in a single camera view
+- [VIN barcode scanning](https://barkoder.com/barcode-scanner-sdk/vin-scanning) for automotive workflows
+- [MRZ scanning](https://barkoder.com/barcode-scanner-sdk/mrz) for passports, ID cards and travel documents
+- Continuous scanning, image/gallery scanning and configurable regions of interest
+- Advanced decoding for damaged, deformed, low-quality and blurry barcodes
+- On-device scanning for normal mobile scanning workflows
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Create `.env` from `.env.example` and set your Barkoder key:
-   ```bash
-   VITE_BARKODER_LICENSE_KEY=YOUR_BARKODER_LICENSE_KEY
-   ```
-3. Build web assets:
-   ```bash
-   npm run build
-   ```
-4. Add native platforms (first time only):
-   ```bash
-   npm run cap:add:android
-   npm run cap:add:ios
-   ```
-5. Sync Capacitor:
-   ```bash
-   npm run cap:sync
-   ```
-6. Open native project:
-   ```bash
-   npm run cap:android
-   npm run cap:ios
-   ```
+For the complete feature set and platform-specific configuration options, use the official documentation linked below.
 
-## Useful Commands
 
-- `npm run dev` - run Vite dev server (UI preview)
-- `npm run lint` - ESLint checks
-- `npm run build` - TypeScript + Vite production build
-- `npm run build:cap` - build + `cap sync`
+## Installation
 
-## Reference Used
+Install from npm:
 
-- Installation: https://barkoder.com/docs/v1/capacitor/capacitor-installation
-- API: https://barkoder.com/docs/v1/capacitor/capacitor-sdk-api-reference
-- Examples: https://barkoder.com/docs/v1/capacitor/capacitor-examples
+```bash
+npm install barkoder-capacitor
+npx cap sync
+```
+
+or Yarn:
+
+```bash
+yarn add barkoder-capacitor
+npx cap sync
+```
+
+Import the plugin in your Capacitor app code:
+
+```javascript
+import { Barkoder } from 'barkoder-capacitor';
+```
+
+Complete the Android and iOS native setup described in the [Capacitor installation guide](https://barkoder.com/docs/v1/capacitor/capacitor-installation). Camera access requires the appropriate permissions on each platform; on iOS, include `NSCameraUsageDescription` in `Info.plist`.
+
+## Examples
+
+Use the official resources for current integration patterns:
+
+- [Capacitor examples](https://barkoder.com/docs/v1/capacitor/capacitor-examples)
+- [Capacitor API reference](https://barkoder.com/docs/v1/capacitor/capacitor-sdk-api-reference)
+- [Full Capacitor demo app](https://github.com/barKoderSDK/barkoder-capacitor-full-demo-app)
+
+## Trial license
+
+You can evaluate barKoder in your own application with a free trial license:
+
+**[Get a free barKoder SDK trial](https://barkoder.com/trial)**
+
+The SDK can be initialized without a valid license for integration testing, but decoded results may be partially masked or marked as unlicensed. Use a valid trial or production license for complete results and licensed functionality.
+
+Do not publish a trial license in a production application or public source repository.
+
+
+## Support
+
+Need help with integration or testing?
+
+- Documentation: [https://barkoder.com/docs/v1/home](https://barkoder.com/docs/v1/home)
+- Technical support: [support@barkoder.com](mailto:support@barkoder.com)
+- Sales and licensing: [sales@barkoder.com](mailto:sales@barkoder.com)
+
+## License
+
+See the `LICENSE` file in this repository for the terms applicable to the repository contents. Use of the barKoder SDK itself is subject to the applicable barKoder license agreement.
