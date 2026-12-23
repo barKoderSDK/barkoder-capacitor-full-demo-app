@@ -23,4 +23,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-.env.example 
+
+# signing keys never go in a public repository
+*.jks
+*.keystore
+*.p12

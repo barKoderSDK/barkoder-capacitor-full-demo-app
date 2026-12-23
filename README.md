@@ -72,6 +72,8 @@ The SDK can be initialized without a valid license for integration testing, but 
 
 Do not publish a trial license in a production application or public source repository.
 
+This app reads the key from `VITE_BARKODER_LICENSE_KEY`: copy `.env.example` to `.env` and put your key there. `.env` is not committed.
+
 
 ## Support
 
@@ -83,4 +85,4 @@ Need help with integration or testing?
 
 ## License
 
-See the `LICENSE` file in this repository for the terms applicable to the repository contents. Use of the barKoder SDK itself is subject to the applicable barKoder license agreement.
+This app's code is under the MIT license (see the `LICENSE` file). Use of the barKoder SDK itself is subject to the applicable barKoder license agreement.
